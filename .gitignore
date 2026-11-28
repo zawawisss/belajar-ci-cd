@@ -1,0 +1,24 @@
+# binary
+bin/
+*.exe
+*.test
+*.out
+/gin/gin
+
+# node
+node_modules/
+
+# env & secrets
+.env
+.env.*
+!.env.example
+
+# editor / OS
+.idea/
+.vscode/
+.DS_Store
+
+# tooling
+coverage.out
+coverage.html
+graphify-out/

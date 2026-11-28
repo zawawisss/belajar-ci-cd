@@ -1,0 +1,48 @@
+services:
+  app:
+    build: .
+    image: golang-gin:local
+    ports:
+      - "8080:8080"
+    environment:
+      MYSQL_URL: "app:apppass@tcp(mysql:3306)/dokumen_db"
+      RMQ_URL: "amqp://guest:guest@rabbitmq:5672/"
+      TOKEN_MIDDLEWARE: "rahasia"
+    depends_on:
+      mysql:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    restart: unless-stopped
+
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_DATABASE: dokumen_db
+      MYSQL_USER: app
+      MYSQL_PASSWORD: apppass
+    volumes:
+      - db:/var/lib/mysql
+      - ./deploy/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    command: --innodb-buffer-pool-size=64M --skip-name-resolve
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-prootpass"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    restart: unless-stopped
+
+  rabbitmq:
+    image: rabbitmq:4-management-alpine
+    ports:
+      - "15673:15672"
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 5s
+      timeout: 10s
+      retries: 30
+    restart: unless-stopped
+
+volumes:
+  db:

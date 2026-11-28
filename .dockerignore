@@ -1,0 +1,10 @@
+.git
+.github
+bin
+coverage.out
+coverage.html
+.env
+.env.*
+*.md
+graphify-out
+typescript
