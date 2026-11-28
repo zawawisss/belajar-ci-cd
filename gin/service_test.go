@@ -40,7 +40,7 @@ func TestDaftarDokumen(t *testing.T) {
 	req := httptest.NewRequest("POST", "/document/list?page=1&take=1", nil)
 	r.ServeHTTP(w, req)
 
-	if w.Code != http.StatusCreated {
+	if w.Code != http.StatusOK {
 		t.Fatalf("status = %d, mau 200", w.Code)
 	}
 }
