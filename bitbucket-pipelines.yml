@@ -5,3 +5,6 @@ pipelines:
         image: golang:1.27
         script:
           - go test ./...
+          - gotestsum --junitfile test-reports/report.xml -- ./...
+        artifacts:
+          - test-reports/**
