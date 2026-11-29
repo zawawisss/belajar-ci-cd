@@ -4,7 +4,8 @@ pipelines:
         name: Test
         image: golang:1.27
         script:
-          - go test ./...
+          - export PATH="$PATH:$(go env GOPATH)/bin"
+          - go install gotest.tools/gotestsum@latest
           - gotestsum --junitfile test-reports/report.xml -- ./...
         artifacts:
           - test-reports/**
