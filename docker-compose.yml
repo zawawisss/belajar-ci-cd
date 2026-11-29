@@ -1,7 +1,6 @@
 services:
   app:
-    build: .
-    image: golang-gin:local
+    image: ghcr.io/zawawisss/belajar-ci-cd:latest
     ports:
       - "8080:8080"
     environment:
