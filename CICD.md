@@ -13,7 +13,7 @@ Build sekali, deploy berkali-kali.
 | `.github/workflows/release.yml` | build & push image ke GHCR, tag = git SHA |
 | `.env.example` | daftar env var yang dibutuhkan (jangan commit `.env` asli) |
 
-## Alur yang terjadi setelah push
+## Alur yang terjadi setelah push 
 
 ```
 git push / buka PR
