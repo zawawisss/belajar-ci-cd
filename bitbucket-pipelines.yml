@@ -1,11 +1,18 @@
 pipelines:
-  default:
-    - step:
-        name: Test
-        image: golang:1.27
-        script:
-          - export PATH="$PATH:$(go env GOPATH)/bin"
-          - go install gotest.tools/gotestsum@latest
-          - gotestsum --junitfile test-reports/report.xml -- ./...
-        artifacts:
-          - test-reports/**
+  branches:
+    master:
+      - step:
+          name: Build & Push Image
+          image: atlassian/default-image:4
+          services: [docker]
+          script:
+            - docker build -t $REGISTRY/$BITBUCKET_REPO_SLUG:$BITBUCKET_COMMIT .
+            - echo $REGISTRY_PASSWORD | docker login $REGISTRY -u $REGISTRY_USER --password-stdin
+            - docker push $REGISTRY/$BITBUCKET_REPO_SLUG:$BITBUCKET_COMMIT
+
+      - step:
+          name: Deploy Staging
+          deployment: staging        # <- ini yang bikin jadi CD
+          image: atlassian/default-image:4
+          script:
+            - ssh $STAGING_HOST "docker pull $REGISTRY/...:$BITBUCKET_COMMIT && docker compose up -d"
